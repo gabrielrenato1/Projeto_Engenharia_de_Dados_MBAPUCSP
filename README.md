@@ -21,10 +21,10 @@ Atraso causa nota baixa? Os dados mostram apenas uma associação: pedidos atras
 Google Colab, Python, DuckDB, Neon PostgreSQL, Matplotlib
 
 ## Como executar
-1. Baixe o dataset da Olist e coloque os CSVs em `lakehouse-mbapucsp/raw` no Drive.
-2. Crie os schemas no Neon: `CREATE SCHEMA silver; CREATE SCHEMA gold;`
-3. Crie o segredo `NEON_URL` no Colab.
-4. Execute o notebook de cima para baixo.
+1. Baixei o dataset da Olist e coloquei os CSVs em `lakehouse-mbapucsp/raw` no Drive.
+2. Criei os schemas no Neon: `CREATE SCHEMA silver; CREATE SCHEMA gold;`
+3. Criei o segredo `NEON_URL` no Colab.
+4. Executei o notebook de cima para baixo.
 
 ## Principais resultados
 - SP lidera as vendas.
