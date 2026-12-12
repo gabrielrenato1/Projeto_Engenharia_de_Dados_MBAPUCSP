@@ -5,8 +5,17 @@ Projeto final da aula de Engenharia de Dados do MBA-PUCSP
 
 Trabalho acadêmico: análise de vendas, entregas e avaliações com o dataset público da Olist (Kaggle).
 
-## Arquitetura
+## Arquitetura e conceito
 CSV → Bronze (Parquet no Google Drive) → Silver (Neon) → Gold (Neon) → Gráficos
+
+Por que separar em bronze, silver e gold? Para organizar o dado por estágio: bruto, tratado e pronto para análise. Assim é possível refazer o tratamento sem perder o original.
+
+O que são a tabela fato e as dimensões? A fato é o centro do modelo estrela e guarda os números das vendas (preço, frete, prazo, atraso e nota). As dimensões descrevem o contexto: cliente, produto, vendedor e data.
+
+Por que o Neon sozinho não é um lakehouse? Porque ele é um banco PostgreSQL, e um lakehouse também guarda arquivos em formato aberto num armazenamento separado. Neste projeto, a bronze está em Parquet no Google Drive, e a silver e a gold estão no Neon. É uma versão simplificada; formatos como Delta Lake ou Iceberg seriam um próximo passo.
+
+Atraso causa nota baixa? Os dados mostram apenas uma associação: pedidos atrasados têm nota média de cerca de 2,3, contra 4,3 no prazo. Para afirmar causa, seria preciso descartar outros fatores, como problemas com o produto ou o vendedor.
+
 
 ## Tecnologias
 Google Colab, Python, DuckDB, Neon PostgreSQL, Matplotlib
